@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="styleCart.css">
+</head>
+<body>
+
+<!-- Cart Section -->
+<section class="cart-section">
+    <h2>Cart</h2>
+
+    <!-- Navigation Bar -->
+    <nav class="catalog-nav">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+    </nav>
+
+    <!-- Cart Items -->
+    <div class="cart-list"></div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+        <div class="promo-code">
+            <input type="text" id="promoCode" placeholder="Promo code" />
+            <button onclick="applyPromoCode()">Apply</button>
+        </div>
+
+        <div class="summary">
+            <p>Subtotal: $<span id="subtotal">0.00</span></p>
+            <p>Discount: $<span id="discount">0.00</span></p>
+            <p>Total: $<span id="total">0.00</span></p>
+        </div>
+
+        <button class="clear-cart" onclick="clearCart()">Clear Cart</button>
+        <button class="checkout" onclick="proceedToCheckout()">Continue to Checkout</button>
+    </div>
+</section>
+
+<script>
+// ✅ Update cart and calculate total
+function updateCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartList = document.querySelector('.cart-list');
+    let subtotal = 0;
+
+    cartList.innerHTML = "";
+
+    cart.forEach((item, index) => {
+
+        if (!item.quantity) {
+            item.quantity = 1;
+        }
+
+        let cartItem = document.createElement("div");
+        cartItem.classList.add("cart-item");
+
+        cartItem.innerHTML = `
+            <img src="${item.img}" alt="${item.name}" width="80">
+            <div class="cart-item-info">
+                <h3>${item.name}</h3>
+                <p>$${item.price}</p>
+
+                <div class="quantity">
+                    <button onclick="updateQuantity(${index}, 'decrease')">-</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="updateQuantity(${index}, 'increase')">+</button>
+                </div>
+
+                <button onclick="removeFromCart(${index})">Remove</button>
+            </div>
+        `;
+
+        cartList.appendChild(cartItem);
+
+        // ✅ Calculate subtotal
+        subtotal += item.price * item.quantity;
+    });
+
+    // ✅ Update UI
+    document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+    document.getElementById("total").innerText = subtotal.toFixed(2);
+
+    // ✅ SAVE TOTAL FOR PAYMENT PAGE (IMPORTANT)
+    localStorage.setItem("cartTotal", subtotal.toFixed(2));
+}
+
+// ✅ Update quantity
+function updateQuantity(index, action) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (action === 'increase') {
+        cart[index].quantity++;
+    } else if (action === 'decrease' && cart[index].quantity > 1) {
+        cart[index].quantity--;
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCart();
+}
+
+// ✅ Remove item
+function removeFromCart(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCart();
+}
+
+// ✅ Clear cart
+function clearCart() {
+    localStorage.removeItem("cart");
+    updateCart();
+}
+
+// ✅ Go to payment page
+function proceedToCheckout() {
+    window.location.href = "payment.html";
+}
+
+// ✅ Promo code
+function applyPromoCode() {
+    let promoCode = document.getElementById("promoCode").value;
+    let discount = 0;
+
+    if (promoCode === "DISCOUNT10") {
+        discount = 10;
+    }
+
+    let subtotal = parseFloat(document.getElementById("subtotal").innerText);
+    let total = subtotal - discount;
+
+    document.getElementById("discount").innerText = discount.toFixed(2);
+    document.getElementById("total").innerText = total.toFixed(2);
+
+    // 🔥 Optional: update total after discount also
+    localStorage.setItem("cartTotal", total.toFixed(2));
+}
+
+// ✅ Load cart on page open
+window.onload = updateCart;
+</script>
+
+</body>
+</html>

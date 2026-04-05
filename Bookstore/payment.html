@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="stylesheet" href="stylePayment.css">
+</head>
+<body>
+
+<div class="payment-container">
+    <div class="payment-card">
+        <h2>Checkout</h2>
+
+        <!-- Billing Info -->
+        <div class="section">
+            <h3>Billing Details</h3>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email Address">
+            <input type="text" placeholder="Address">
+        </div>
+
+        <!-- Payment Method -->
+        <div class="section">
+            <h3>Payment Method</h3>
+
+            <label class="method">
+                <input type="radio" name="payment" checked>
+                Credit / Debit Card
+            </label>
+
+            <div class="card-details">
+                <input type="text" placeholder="Card Number">
+                <div class="row">
+                    <input type="text" placeholder="MM/YY">
+                    <input type="text" placeholder="CVV">
+                </div>
+            </div>
+
+            <label class="method">
+                <input type="radio" name="payment">
+                UPI Payment
+            </label>
+
+            <input type="text" placeholder="Enter UPI ID (optional)">
+        </div>
+
+        <!-- ✅ ORDER SUMMARY (ADDED HERE) -->
+        <div class="section">
+            <h3>Order Summary</h3>
+            <div id="orderItems"></div>
+        </div>
+
+        <!-- Total -->
+        <div class="total">
+            <p>Total Amount: $<span id="finalTotal">0.00</span></p>
+        </div>
+
+        <!-- Button -->
+        <button onclick="makePayment()">Pay Now</button>
+    </div>
+</div>
+
+<script>
+// ✅ Load cart items + total
+function loadPaymentDetails() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let orderItems = document.getElementById("orderItems");
+    let total = localStorage.getItem("cartTotal") || "0.00";
+
+    orderItems.innerHTML = "";
+
+    cart.forEach(item => {
+        let div = document.createElement("div");
+        div.classList.add("order-item");
+
+        div.innerHTML = `
+            <span>${item.name} (x${item.quantity})</span>
+            <span>$${(item.price * item.quantity).toFixed(2)}</span>
+        `;
+
+        orderItems.appendChild(div);
+    });
+
+    document.getElementById("finalTotal").innerText = total;
+}
+
+// ✅ Payment success
+function makePayment() {
+    localStorage.removeItem("cart");
+    window.location.href = "Ordersuccess.html";
+}
+
+// ✅ Run on load
+window.onload = loadPaymentDetails;
+</script>
+
+</body>
+</html>

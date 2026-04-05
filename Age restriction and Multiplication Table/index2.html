@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Assignment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+</div>
+
+<!-- Particle Background -->
+<canvas id="particles"></canvas>
+
+<!-- Main Content -->
+<div id="main-content" style="display:none;">
+
+    <!-- Navigation -->
+    <div class="navbar">
+        <button onclick="showPage('age')" class="active-btn">Age Check</button>
+        <button onclick="showPage('table')">Multiplication Table</button>
+    </div>
+
+    <!-- Age Section -->
+    <div id="age" class="page active">
+        <div class="box fade-in">
+            <h2>Age Restricted Website</h2>
+            <button onclick="checkAge()">Enter Site</button>
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div id="table" class="page">
+        <div class="box fade-in">
+            <h2>Multiplication Table</h2>
+
+            <input type="number" id="rows" placeholder="Enter rows"><br><br>
+            <input type="number" id="cols" placeholder="Enter columns"><br><br>
+
+            <button onclick="createTable()">Generate</button>
+            <button onclick="exportTable()">Export to Excel</button>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Loader
+window.onload = function() {
+    setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+    }, 1500);
+};
+
+// Navigation
+function showPage(pageId) {
+    let pages = document.getElementsByClassName("page");
+    let buttons = document.querySelectorAll(".navbar button");
+
+    for (let i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+    }
+
+    buttons.forEach(btn => btn.classList.remove("active-btn"));
+
+    document.getElementById(pageId).classList.add("active");
+
+    if (pageId === "age") buttons[0].classList.add("active-btn");
+    if (pageId === "table") buttons[1].classList.add("active-btn");
+}
+
+// Age Check
+function checkAge() {
+    let age = prompt("Enter your age:");
+    age = Number(age);
+
+    let msg = document.getElementById("message");
+
+    if (age < 18) {
+        msg.innerText = "Sorry, you are not authorized to enter.";
+        msg.style.color = "red";
+    } else {
+        msg.innerText = "Hello, welcome to the site!";
+        msg.style.color = "green";
+    }
+}
+
+// UPDATED Table Generator with condition
+function createTable() {
+    let rows = Number(document.getElementById("rows").value);
+    let cols = Number(document.getElementById("cols").value);
+
+    let resultDiv = document.getElementById("result");
+
+    // Validate input
+    if (rows <= 0 || cols <= 0) {
+        resultDiv.innerHTML = "<p style='color:red;'>Please enter valid numbers!</p>";
+        return;
+    }
+
+    let rowsEven = rows % 2 === 0;
+    let colsEven = cols % 2 === 0;
+
+    // Condition: block if both even OR both odd
+    if ((rowsEven && colsEven) || (!rowsEven && !colsEven)) {
+        resultDiv.innerHTML = "<p style='color:red;'>Table works only when one value is EVEN and the other is ODD.</p>";
+        return;
+    }
+
+    let output = "<table border='1'>";
+
+    for (let i = 1; i <= rows; i++) {
+        output += "<tr>";
+        for (let j = 1; j <= cols; j++) {
+            output += "<td>" + (i * j) + "</td>";
+        }
+        output += "</tr>";
+    }
+
+    output += "</table>";
+
+    resultDiv.innerHTML = output;
+}
+
+// Export Table
+function exportTable() {
+    let table = document.querySelector("#result table");
+
+    if (!table) {
+        alert("Generate table first!");
+        return;
+    }
+
+    let html = table.outerHTML;
+
+    let blob = new Blob([html], {
+        type: "application/vnd.ms-excel"
+    });
+
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "multiplication_table.xls";
+    a.click();
+}
+</script>
+
+<!-- Particle Script -->
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+let mouse = { x: null, y: null };
+
+window.addEventListener("mousemove", function(e) {
+    mouse.x = e.x;
+    mouse.y = e.y;
+});
+
+for (let i = 0; i < 80; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 3,
+        dx: (Math.random() - 0.5),
+        dy: (Math.random() - 0.5)
+    });
+}
+
+function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let p of particles) {
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+        let dx = mouse.x - p.x;
+        let dy = mouse.y - p.y;
+        let distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 100) {
+            p.x -= dx / 20;
+            p.y -= dy / 20;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#00f2fe";
+        ctx.fill();
+    }
+
+    requestAnimationFrame(drawParticles);
+}
+
+drawParticles();
+</script>
+
+</body>
+</html>

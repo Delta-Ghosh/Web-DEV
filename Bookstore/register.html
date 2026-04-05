@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="StyleRegister.css">
+</head>
+<body>
+
+<!-- Hero Section or Background Image (Optional) -->
+
+<section class="register-container">
+    <div class="form-container">
+        <h2>Register</h2>
+        <p>We are excited to have you join us!</p>
+        
+        <form onsubmit="return validateForm()">
+            <!-- Name Input -->
+            <label for="name">Name*</label>
+            <input type="text" id="name" placeholder="Enter your name" required minlength="3"><br>
+
+            <!-- Email Input -->
+            <label for="email">Email*</label>
+            <input type="email" id="email" placeholder="Enter your email" required><br>
+
+            <!-- Password Input -->
+            <label for="password">Password*</label>
+            <input type="password" id="password" placeholder="Enter password" required minlength="6" maxlength="12" onkeyup="checkStrength()"><br>
+            <button type="button" onclick="togglePassword('password', this)">Show</button><br>
+            <small id="strengthMsg"></small><br>
+
+            <!-- Confirm Password -->
+            <label for="confirmPassword">Confirm Password*</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm password" required><br>
+            <button type="button" onclick="togglePassword('confirmPassword', this)">Show</button><br>
+
+            <!-- Submit Button -->
+            <input type="submit" value="Register">
+        </form>
+    </div>
+</section>
+
+<script>
+// Show/Hide Password
+function togglePassword(id, btn) {
+    let field = document.getElementById(id);
+    if (field.type === "password") {
+        field.type = "text";
+        btn.innerText = "Hide";
+    } else {
+        field.type = "password";
+        btn.innerText = "Show";
+    }
+}
+
+// Password Strength
+function checkStrength() {
+    let pass = document.getElementById("password").value;
+    let msg = document.getElementById("strengthMsg");
+
+    if (pass.length < 6) {
+        msg.innerText = "Weak 🔴";
+        msg.style.color = "red";
+    } else if (/[A-Z]/.test(pass) && /[0-9]/.test(pass)) {
+        msg.innerText = "Strong 🟢";
+        msg.style.color = "green";
+    } else {
+        msg.innerText = "Medium 🟡";
+        msg.style.color = "orange";
+    }
+}
+
+// Confirm Password Check
+function validateForm() {
+    let p1 = document.getElementById("password").value;
+    let p2 = document.getElementById("confirmPassword").value;
+
+    if (p1 !== p2) {
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    alert("Registration Successful!");
+    window.location.href = "login.html";
+    
+    return false;
+}
+</script>
+
+</body>
+</html>

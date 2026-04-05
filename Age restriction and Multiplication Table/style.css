@@ -1,0 +1,193 @@
+/* Reset */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-y: auto;   /* ✅ FIXED (was hidden) */
+    color: white;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Particle Background Canvas */
+#particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0f2027, #2c5364);
+    z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Neon Glow Buttons */
+.navbar button {
+    background: transparent;
+    color: #00f2fe;
+    border: 1px solid #00f2fe;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 5px #00f2fe, 0 0 10px #00f2fe;
+}
+
+.navbar button:hover {
+    background: #00f2fe;
+    color: black;
+    box-shadow: 0 0 10px #00f2fe, 0 0 20px #00f2fe, 0 0 40px #00f2fe;
+    transform: scale(1.1);
+}
+
+/* Active Navbar Button */
+.navbar button.active-btn {
+    background: #00f2fe;
+    color: black;
+    box-shadow: 0 0 20px #00f2fe;
+}
+
+/* Pages */
+.page {
+    display: none;
+    min-height: 100vh;   /* ✅ allow full height */
+    padding-top: 80px;
+    padding-bottom: 40px;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Glass Box */
+.box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    width: 350px;
+    margin: auto;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+    animation: fadeIn 1s ease-in;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-top: 10px;
+}
+
+/* Neon Buttons */
+button {
+    background: transparent;
+    color: #00f2fe;
+    border: 1px solid #00f2fe;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+    box-shadow: 0 0 5px #00f2fe;
+}
+
+button:hover {
+    background: #00f2fe;
+    color: black;
+    box-shadow: 0 0 20px #00f2fe, 0 0 40px #00f2fe;
+}
+
+/* Table Container (SCROLL FIX 🔥) */
+#result {
+    margin-top: 20px;
+    max-height: 400px;
+    overflow: auto;   /* ✅ allows table scroll */
+    border-radius: 10px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 8px 12px;
+    text-align: center;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loader */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #0f2027;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999;
+    color: white;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #00f2fe;
+    border-top: 5px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f2027;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00f2fe;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #00f2fe;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00c3cc;
+}

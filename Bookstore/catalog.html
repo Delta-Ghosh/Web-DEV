@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalog</title>
+    <link rel="stylesheet" href="styleCatalog.css">
+</head>
+<body>
+
+<!-- Book Catalog Section -->
+<section class="catalog-section">
+    <h2>Book Catalogue</h2>
+
+    <!-- Navigation Bar -->
+    <nav class="catalog-nav">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+    <!-- Book List -->
+    <div class="catalog-list">
+        <div class="book-card">
+            <img src="HarryPotterBook.jpg" alt="Harry Potter and the Half-Blood Prince">
+            <div class="book-info">
+                <h3>Harry Potter and the Half-Blood Prince</h3>
+                <p>$10</p>
+                <button onclick="addToCart('Harry Potter and the Half-Blood Prince', 10)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="book-card">
+            <img src="Read People Like A Book.jpg" alt="Read People Like A Book">
+            <div class="book-info">
+                <h3>Read People Like A Book</h3>
+                <p>$15</p>
+                <button onclick="addToCart('Read People Like A Book', 15)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="book-card">
+            <img src="MetamorphosisBook.jpg" alt="Metamorphosis">
+            <div class="book-info">
+                <h3>Metamorphosis</h3>
+                <p>$20</p>
+                <button onclick="addToCart('Metamorphosis', 20)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Function to add an item to the cart
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let img = ""; // Default image path (you can replace it with the correct path)
+    
+    if (name === "Harry Potter and the Half-Blood Prince") {
+        img = "HarryPotterBook.jpg";
+    } else if (name === "Read People Like A Book") {
+        img = "Read People Like A Book.jpg";
+    } else if (name === "Metamorphosis") {
+        img = "MetamorphosisBook.jpg";
+    }
+
+    cart.push({ name: name, price: price, img: img, quantity: 1 });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to Cart!");
+}
+</script>
+
+</body>
+</html>
