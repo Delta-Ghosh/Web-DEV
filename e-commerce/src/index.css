@@ -2,16 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --bg-main: #f5f7fb;
+  --text-main: #0f172a;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(125, 211, 252, 0.2), transparent 20%),
+    radial-gradient(circle at top right, rgba(196, 181, 253, 0.2), transparent 25%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+}
+
+/* DARK MODE */
+body.theme-dark {
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 24%),
+    radial-gradient(circle at top right, rgba(168, 85, 247, 0.08), transparent 24%),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  color: #e2e8f0;
+}
+
+/* DARK MODE FIXES */
+body.theme-dark .bg-white\/60,
+body.theme-dark .bg-white\/70 {
+  background: rgba(15, 23, 42, 0.6) !important;
+}
+
+body.theme-dark .text-slate-900,
+body.theme-dark .text-slate-950 {
+  color: white !important;
+}
+
+body.theme-dark .text-slate-500 {
+  color: rgba(255,255,255,0.6) !important;
 }

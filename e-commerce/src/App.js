@@ -4,13 +4,10 @@ import HomePage from './customer/components/pages/HomePage/HomePage';
 
 function App() {
   return (
-    <div>
+    <div className="App">
       <Navigation />
-      <div>
-        <HomePage/>  
-      </div>
+      <HomePage />
     </div>
   );
 }
-
 export default App;
