@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+}
+
+.container {
+    display: flex;
+    width: 900px;
+    margin: 30px auto;
+    background: white;
+}
+
+/* LEFT */
+.left {
+    width: 65%;
+    padding: 40px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.role {
+    color: gray;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: gray;
+    margin-bottom: 15px;
+}
+
+.item {
+    margin-bottom: 20px;
+}
+
+.item h4 {
+    font-size: 16px;
+}
+
+.company {
+    font-size: 14px;
+    color: gray;
+}
+
+.date {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 5px;
+}
+
+/* RIGHT */
+.right {
+    width: 35%;
+    background: #fafafa;
+    padding: 30px;
+}
+
+.profile {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.contact {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.right .section {
+    margin-bottom: 20px;
+}
+
+.right ul {
+    list-style: none;
+}
+
+.right ul li {
+    font-size: 14px;
+    margin-bottom: 5px;
+}

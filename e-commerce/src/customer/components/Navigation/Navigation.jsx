@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Bars3Icon,
   XMarkIcon,
@@ -9,11 +10,18 @@ import {
   MoonIcon,
 } from "@heroicons/react/24/outline";
 
-const navItems = ["New", "Women", "Men", "Collections", "Studio"];
+const navItems = [
+  { name: "New", path: "/" },
+  { name: "Women", path: "/women" },
+  { name: "Men", path: "/men" },
+  { name: "Collections", path: "/collections" },
+  { name: "Studio", path: "/studio" },
+];
 
-export default function Navigation() {
+export default function Navigation({ cartCount }) {
   const [open, setOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme-dark");
@@ -54,20 +62,20 @@ export default function Navigation() {
               <Bars3Icon className="h-5 w-5" />
             </button>
 
-            <a href="/" className="text-xl font-semibold tracking-[0.3em] text-slate-950">
+            <Link to="/" className="text-xl font-semibold tracking-[0.3em] text-slate-950">
               AURORA
-            </a>
+            </Link>
           </div>
 
           <div className="hidden items-center gap-8 md:flex">
             {navItems.map((item) => (
-              <a
-                key={item}
-                href="/"
+              <Link
+                key={item.name}
+                to={item.path}
                 className="text-sm font-medium text-slate-600 transition hover:text-slate-950"
               >
-                {item}
-              </a>
+                {item.name}
+              </Link>
             ))}
           </div>
 
@@ -87,10 +95,13 @@ export default function Navigation() {
               )}
             </button>
 
-            <button className="relative rounded-full border border-[rgba(148,163,184,0.2)] p-2 text-slate-700 transition hover:bg-white/60">
+            <button
+              onClick={() => navigate('/cart')}
+              className="relative rounded-full border border-[rgba(148,163,184,0.2)] p-2 text-slate-700 transition hover:bg-white/60"
+            >
               <ShoppingBagIcon className="h-5 w-5" />
               <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-950 text-[10px] font-semibold text-white">
-                2
+                {cartCount}
               </span>
             </button>
           </div>
@@ -126,15 +137,26 @@ export default function Navigation() {
 
                 <div className="flex flex-col gap-5">
                   {navItems.map((item) => (
-                    <a
-                      key={item}
-                      href="/"
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      onClick={() => setOpen(false)}
                       className="text-base font-medium text-white/80 transition hover:text-white"
                     >
-                      {item}
-                    </a>
+                      {item.name}
+                    </Link>
                   ))}
                 </div>
+
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    navigate('/cart');
+                  }}
+                  className="mt-6 w-full rounded-full bg-white px-5 py-3 text-sm font-semibold text-black"
+                >
+                  Open Bag ({cartCount})
+                </button>
 
                 <div className="mt-10 rounded-[24px] border border-white/10 bg-white/5 p-5">
                   <p className="text-xs uppercase tracking-[0.22em] text-white/50">
