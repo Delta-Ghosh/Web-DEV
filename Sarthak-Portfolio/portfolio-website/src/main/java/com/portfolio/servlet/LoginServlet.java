@@ -8,10 +8,7 @@ import java.sql.ResultSet;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import javax.servlet.http.*;
 
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
@@ -34,10 +31,16 @@ public class LoginServlet extends HttpServlet {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
+
+                String role = rs.getString("role");
+
                 HttpSession session = request.getSession();
                 session.setAttribute("user", email);
+                session.setAttribute("role", rs.getString("role"));
+                session.setAttribute("role", role);
 
-                response.sendRedirect("dashboard.jsp");
+                response.sendRedirect("index.jsp");
+
             } else {
                 response.sendRedirect("login.jsp");
             }

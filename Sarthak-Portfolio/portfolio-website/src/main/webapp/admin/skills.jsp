@@ -1,3 +1,10 @@
+<%
+    String role = (String) session.getAttribute("role");
+
+    if (role == null || !role.equals("admin")) {
+        response.sendRedirect("../login.jsp");
+    }
+%>
 <%@ page import="java.sql.*" %>
 <%@ page import="com.portfolio.db.DBConnection" %>
 

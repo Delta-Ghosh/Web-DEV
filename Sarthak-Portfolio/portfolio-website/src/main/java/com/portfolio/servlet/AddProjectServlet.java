@@ -14,6 +14,13 @@ public class AddProjectServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+                HttpSession session = request.getSession(false);
+
+                if (session == null || !"admin".equals(session.getAttribute("role"))) {
+                    response.sendRedirect("login.jsp");
+                    return;
+                }
+
         String title = request.getParameter("title");
         String technology = request.getParameter("technology");
         String description = request.getParameter("description");

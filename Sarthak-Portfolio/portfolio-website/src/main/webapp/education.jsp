@@ -5,6 +5,10 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div id="pageTransition">
+    <h1>RONIN</h1>
+    <p>LOADING NEXT PAGE...</p>
+</div>
 
 <nav>
     <h2>Sarthak Portfolio</h2>
@@ -17,7 +21,7 @@
         <li><a href="contact.jsp">Contact</a></li>
     </ul>
 </nav>
-
+<section class="section show">
 <section class="section">
     <h1>Education</h1>
 

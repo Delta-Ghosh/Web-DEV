@@ -13,6 +13,12 @@ public class UpdateSkillServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+                HttpSession session = request.getSession(false);
+
+                if (session == null || !"admin".equals(session.getAttribute("role"))) {
+                    response.sendRedirect("login.jsp");
+                    return;
+                }
 
         int id = Integer.parseInt(request.getParameter("id"));
         String skillName = request.getParameter("skill_name");

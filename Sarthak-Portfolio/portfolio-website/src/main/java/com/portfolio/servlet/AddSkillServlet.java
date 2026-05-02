@@ -13,6 +13,12 @@ public class AddSkillServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+                HttpSession session = request.getSession(false);
+
+                if (session == null || !"admin".equals(session.getAttribute("role"))) {
+                    response.sendRedirect("login.jsp");
+                    return;
+                }
 
         String skillName = request.getParameter("skill_name");
         String level = request.getParameter("level");
