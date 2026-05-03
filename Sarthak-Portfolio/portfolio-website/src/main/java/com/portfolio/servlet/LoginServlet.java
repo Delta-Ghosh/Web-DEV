@@ -13,6 +13,7 @@ import javax.servlet.http.*;
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -32,22 +33,27 @@ public class LoginServlet extends HttpServlet {
 
             if (rs.next()) {
 
+                String username = rs.getString("username");
                 String role = rs.getString("role");
 
                 HttpSession session = request.getSession();
                 session.setAttribute("user", email);
-                session.setAttribute("role", rs.getString("role"));
+                session.setAttribute("username", username);
                 session.setAttribute("role", role);
 
-                response.sendRedirect("index.jsp");
+                if ("admin".equalsIgnoreCase(role)) {
+                    response.sendRedirect("dashboard.jsp");
+                } else {
+                    response.sendRedirect("index.jsp");
+                }
 
             } else {
-                response.sendRedirect("login.jsp");
+                response.sendRedirect("login.jsp?error=invalid");
             }
 
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("login.jsp?error=server");
         }
     }
 }

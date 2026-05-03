@@ -4,6 +4,7 @@ import com.portfolio.db.DBConnection;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,6 +13,7 @@ import javax.servlet.http.*;
 @WebServlet("/RegisterServlet")
 public class RegisterServlet extends HttpServlet {
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -19,13 +21,33 @@ public class RegisterServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = String.valueOf(request.getParameter("password").hashCode());
 
-        // 🔥 Default role = user
+        // Default role
         String role = "user";
 
-        try {
-            Connection con = DBConnection.getConnection();
+        // 🔴 BASIC VALIDATION
+        if (username == null || email == null || password == null ||
+            username.isEmpty() || email.isEmpty() || password.isEmpty()) {
 
-            // ✅ Add role column
+            response.sendRedirect("register.jsp?error=empty");
+            return;
+        }
+
+        try (Connection con = DBConnection.getConnection()) {
+
+            // 🔴 CHECK IF EMAIL EXISTS
+            String checkSql = "SELECT id FROM users WHERE email=?";
+            PreparedStatement checkPs = con.prepareStatement(checkSql);
+            checkPs.setString(1, email);
+
+            ResultSet rs = checkPs.executeQuery();
+
+            if (rs.next()) {
+                // Email already exists
+                response.sendRedirect("register.jsp?error=exists");
+                return;
+            }
+
+            // ✅ INSERT USER
             String sql = "INSERT INTO users(username, email, password, role) VALUES (?, ?, ?, ?)";
             PreparedStatement ps = con.prepareStatement(sql);
 
@@ -37,14 +59,14 @@ public class RegisterServlet extends HttpServlet {
             int result = ps.executeUpdate();
 
             if (result > 0) {
-                response.sendRedirect("login.jsp");
+                response.sendRedirect("login.jsp?success=registered");
             } else {
-                response.sendRedirect("register.jsp");
+                response.sendRedirect("register.jsp?error=failed");
             }
 
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("register.jsp");
+            response.sendRedirect("register.jsp?error=server");
         }
     }
 }
